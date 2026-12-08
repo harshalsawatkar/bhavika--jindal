@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F4F5F7;
+  --bg-surface: #FFFFFF;
+  --swiggy-orange: #FC8019;
+  --swiggy-coral: #FF5200;
+  --brand-navy: #1B2A4A;
+  --status-safe: #1BA672;
+  --status-checkin: #F59E0B;
+  --status-grace: #EA580C;
+  --status-sos: #E23744;
+  --text-primary: #14171F;
+  --text-secondary: #686B78;
+}
+
+@theme inline {
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-display: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Soft ambient iOS elevation without boxy borders */
+.ios-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.055), 0 1px 3px rgba(17, 24, 39, 0.03);
+}
+
+.ios-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+.ios-glass-dark {
+  background: rgba(20, 23, 31, 0.86);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+/* Custom clean Leaflet overrides */
+.leaflet-container {
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+  background: #EAEFF5 !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 8px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-top-left-radius: 8px;
+  padding: 1px 6px !important;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+.student-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
