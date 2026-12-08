@@ -15,6 +15,7 @@ import {
   GraduationCap,
   Lock,
   Presentation,
+  QrCode,
   School,
   ShieldAlert,
   ShieldCheck,
@@ -167,7 +168,7 @@ export function DesktopLandingWebsite() {
             <div className="shrink-0 rounded-2xl bg-[#F4F5F7] p-2.5">
               <QRCodeSVG value={appUrl} size={82} fgColor="#1B2A4A" />
             </div>
-            <div>
+            <div className="flex-1">
               <p className="font-display text-sm font-extrabold text-[#14171F]">
                 Try live on your iPhone or Android
               </p>
@@ -175,9 +176,18 @@ export function DesktopLandingWebsite() {
                 Scan the QR code to launch Walk With Me directly as a full-screen
                 mobile web app (or Add to Home Screen).
               </p>
-              <p className="font-mono-tabular mt-1 truncate text-[10px] font-semibold text-[#FF5200]">
-                {appUrl}
-              </p>
+              <div className="mt-1.5 flex items-center justify-between gap-2">
+                <p className="font-mono-tabular truncate text-[10px] font-semibold text-[#FF5200]">
+                  {appUrl}
+                </p>
+                <Link
+                  href="/qr"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1B2A4A]/8 px-2.5 py-1 font-display text-[10px] font-extrabold text-[#1B2A4A] hover:bg-[#1B2A4A] hover:text-white"
+                >
+                  <QrCode className="h-3 w-3" />
+                  Download QR
+                </Link>
+              </div>
             </div>
           </div>
         </div>
